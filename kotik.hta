@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>kotik</title>
+<hta:application
+  id="kotikApp"
+  applicationname="kotik"
+  border="none"
+  caption="no"
+  showintaskbar="no"
+  sysmenu="no"
+  scroll="no"
+  windowstate="maximize"
+/>
+<style>
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background: #111;
+    overflow: hidden;
+    font-family: Impact, Arial Black, sans-serif;
+  }
+  #title {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #ff8c00;
+    font-size: 72px;
+    line-height: 1.05;
+    z-index: 999999;
+  }
+  .cat {
+    position: fixed;
+    object-fit: cover;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="title">КОМПЬЮТЕР<br>КОЛОНИЗИРОВАН</div>
+<script>
+  var url = "https://raw.githubusercontent.com/dendukandrey-stack/kotik/main/images.jfif";
+  var z = 1;
+
+  setTimeout(function () {
+    document.getElementById("title").style.display = "none";
+
+    var spawner = setInterval(function () {
+      var img = document.createElement("img");
+      img.src = url;
+      img.className = "cat";
+      var w = 140 + Math.floor(Math.random() * 140);
+      var h = 120 + Math.floor(Math.random() * 110);
+      img.style.width = w + "px";
+      img.style.height = h + "px";
+      img.style.left = (Math.floor(Math.random() * (screen.width + 80)) - 40) + "px";
+      img.style.top = (Math.floor(Math.random() * (screen.height + 80)) - 40) + "px";
+      img.style.zIndex = ++z;
+      document.body.appendChild(img);
+    }, 45);
+
+    setTimeout(function () {
+      clearInterval(spawner);
+      window.close();
+    }, 15000);
+  }, 1200);
+</script>
+</body>
+</html>
